@@ -1,10 +1,18 @@
 apply plugin: "com.android.application"
-apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+
+react {
+    /* Folders */
+    // root = file("../")
+    // reactNativeDir = file("../node_modules/react-native")
+    // codegenDir = file("../node_modules/@react-native/codegen")
+    // cliFile = file("../node_modules/react-native/cli.js")
+    debuggableVariants = ["debug"]
+}
 
 android {
     namespace "com.attendanceble"
-    compileSdkVersion 34
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.attendanceble"
@@ -38,12 +46,8 @@ android {
 dependencies {
     implementation("com.facebook.react:react-android")
     implementation("com.facebook.react:flipper-integration")
-    
-    if (hermesEnabled.toBoolean()) {
-        implementation("com.facebook.react:hermes-android")
-    } else {
-        implementation jscFlavor
-    }
+    // Use JSC instead of Hermes
+    implementation("org.webkit:android-jsc:+")
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); 
